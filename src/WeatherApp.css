@@ -1,0 +1,204 @@
+.weatherAppContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #5a4c9e 100%);
+    background-attachment: fixed;
+    padding: 20px;
+    animation: fadeIn 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.weatherAppContainer::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(240, 147, 251, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatSlow 25s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.weatherAppContainer::after {
+    content: '';
+    position: fixed;
+    bottom: -15%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatFast 30s ease-in-out infinite reverse;
+    pointer-events: none;
+    filter: blur(50px);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+    50% {
+        transform: translate(100px, -50px) scale(0.95);
+    }
+    75% {
+        transform: translate(-50px, 100px) scale(1.05);
+    }
+}
+
+@keyframes floatFast {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(-80px, -80px) scale(1.08);
+    }
+    66% {
+        transform: translate(80px, 80px) scale(0.98);
+    }
+}
+
+@keyframes floatMedium {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(60px, -60px) scale(1.05);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.weatherAppContent {
+    width: 100%;
+    max-width: 720px;
+    background: rgba(255, 255, 255, 0.115);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 40px;
+    padding: 50px 40px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.18), inset 0 0 50px rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.headerSection {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: slideDown 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.appTitle {
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+    margin: 0 0 12px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+}
+
+.appSubtitle {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+}
+
+@keyframes glow-text {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.95;
+    }
+}
+
+@media (max-width: 768px) {
+    .weatherAppContainer {
+        padding: 12px;
+    }
+    
+    .weatherAppContent {
+        padding: 40px 28px;
+        border-radius: 35px;
+    }
+    
+    .appTitle {
+        font-size: 38px;
+    }
+    
+    .appSubtitle {
+        font-size: 14px;
+    }
+    
+    .headerSection {
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .weatherAppContent {
+        padding: 28px 20px;
+        border-radius: 28px;
+    }
+    
+    .appTitle {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+    
+    .appSubtitle {
+        font-size: 13px;
+    }
+    
+    .headerSection {
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+    }
+}
